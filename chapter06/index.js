@@ -1,5 +1,8 @@
+import formbody from '@fastify/formbody';
 import Fastify from 'fastify';
 
+// application/x-www-form-urlencoded 形式の解析
+await app.register(formbody);
 // Fastifyをインスタンス化
 const app = Fastify();
 // PORT定数

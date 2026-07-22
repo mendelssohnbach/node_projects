@@ -1,5 +1,6 @@
 import formbody from '@fastify/formbody';
 import Fastify from 'fastify';
+import routes from './routes/index.js';
 
 // Fastifyをインスタンス化
 const app = Fastify();
@@ -8,6 +9,9 @@ const PORT = 3000;
 
 // application/x-www-form-urlencoded 形式の解析
 await app.register(formbody);
+
+// ルート `./routes/index.js` を `/api` に登録
+await app.register(routes, { prefix: '/api' });
 
 // ルートでのGETリクエスト処理
 app.get('/', async (_request, reply) => {

@@ -9,6 +9,20 @@ const PORT = 3000;
 // application/x-www-form-urlencoded 形式の解析
 await app.register(formbody);
 
+// ルートでのGETリクエスト処理
+app.get('/', async (_request, reply) => {
+  // JSONメッセージを使って応答
+  reply.send({ message: 'ok' });
+});
+
+// 未定義ルートのリクエストを処理するハンドラーを定義
+app.setNotFoundHandler((request, reply) => {
+  // エラーを message と statusCode に分割代入
+  const { message, statusCode } = request.error || {};
+  // JSONエラーメッセージと関連ステータスコードで応答
+  reply.status(statusCode || 500).send({ message });
+});
+
 try {
   // トップレベル await にてサーバー起動
   await app.listen({ port: PORT, host: '0.0.0.0' });

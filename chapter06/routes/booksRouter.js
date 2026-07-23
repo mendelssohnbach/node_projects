@@ -16,6 +16,21 @@ async function booksRouter(fastify, _opts) {
       reply.send(e);
     }
   });
+
+  // 書籍に関するPOSTルート
+  fastify.post('/', async (request, reply) => {
+    // リクエストボディから title と author を分割代入
+    const { title, author } = request.body;
+    try {
+      // title と author をbook定数に代入
+      const book = { title, author };
+      // book定数をクライアントに返す
+      reply.send(book);
+    } catch (e) {
+      console.error('Error occurred:', e.message);
+      reply.send(e);
+    }
+  });
 }
 
 export default booksRouter;

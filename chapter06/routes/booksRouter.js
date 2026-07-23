@@ -17,6 +17,35 @@ async function booksRouter(fastify, _opts) {
     }
   });
 
+  // PUTリクエストを受け付けるエンドポイント
+  // パスパラメータ /:id を受け取る
+  fastify.put('/:id', async (request, reply) => {
+    // リクエストパラメータから id を分割代入
+    const { id } = request.params;
+    try {
+      // idオブジェクトを作成
+      const book = { id };
+      // 作成したオブジェクトを返す
+      reply.send(book);
+    } catch (e) {
+      console.error('Error occurred: ', e.message);
+      reply.send(e);
+    }
+  });
+
+  // DELETEリクエストを受け付けるエンドポイント
+  // パスパラメータ /:id を受け取る
+  fastify.delete('/:id', async (request, reply) => {
+    const { id } = request.params;
+    try {
+      const book = { id };
+      reply.send(book);
+    } catch (e) {
+      console.error('Error occurred: ', e.message);
+      reply.send(e);
+    }
+  });
+
   // 書籍に関するPOSTルート
   fastify.post('/', async (request, reply) => {
     // リクエストボディから title と author を分割代入

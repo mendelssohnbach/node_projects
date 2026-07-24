@@ -10,7 +10,7 @@ const db = new Sequelize({
 try {
   //データベース接続を待機
   await db.authenticate();
-  console.log('Connection has been established successfully..');
+  console.log('Connection has been established successfully.');
 } catch (error) {
   // データベース接続に失敗した場合は、エラーメッセージを出力
   console.error('Unable to connect to the database:', error);

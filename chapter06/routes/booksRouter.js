@@ -1,4 +1,4 @@
-import Book from '../modles/book.js';
+import Book from '../models/book.js';
 
 // プライグイン関数を定義
 async function booksRouter(fastify, _opts) {
@@ -6,12 +6,9 @@ async function booksRouter(fastify, _opts) {
   fastify.get('/:id', async (request, reply) => {
     // リクエストのルートパラメータから id 値
     const { id } = request.params;
-    // プライマリーキーによってBookを検索するクエリを実行
-    const book = await Book.findByPk(id);
     try {
-      // id 値を持つ book オブジェクトを作成
-      const book = { id };
-      // book オブジェクトを JSONオブジェクト形式で送信
+      // プライマリーキーによってBookを検索するクエリを実行
+      const book = await Book.findByPk(id);
       reply.send(book);
     } catch (e) {
       // キャッチしたエラーを標準出力
@@ -26,17 +23,17 @@ async function booksRouter(fastify, _opts) {
   fastify.put('/:id', async (request, reply) => {
     // リクエストパラメータから id を分割代入
     const { id } = request.params;
-    // プライマリーキーによってBookを検索し
-    // titleフィールド と authorフィールド を更新する
-    const book = await Book.update(
-      { title, author },
-      {
-        where: { id },
-      },
-    );
+    // リクエストボディからtitle と authorを分割代入
+    const { title, author } = request.body;
     try {
-      // idオブジェクトを作成
-      const book = { id };
+      // プライマリーキーによってBookを検索し
+      // titleフィールド と authorフィールド を更新する
+      const book = await Book.update(
+        { title, author },
+        {
+          where: { id },
+        },
+      );
       // 作成したオブジェクトを返す
       reply.send(book);
     } catch (e) {
@@ -49,12 +46,12 @@ async function booksRouter(fastify, _opts) {
   // パスパラメータ /:id を受け取る
   fastify.delete('/:id', async (request, reply) => {
     const { id } = request.params;
-    // プライマリーキーによってBookを検索し、データベースから削除するクエリを実行
-    const book = await Book.destroy({
-      where: { id },
-    });
+
     try {
-      const book = { id };
+      // プライマリーキーによってBookを検索し、データベースから削除するクエリを実行
+      const book = await Book.destroy({
+        where: { id },
+      });
       reply.send(book);
     } catch (e) {
       console.error('Error occurred: ', e.message);

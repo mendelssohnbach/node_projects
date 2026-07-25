@@ -1,0 +1,12 @@
+{
+  "name": "sentiment_journal",
+  "version": "1.0.0",
+  "description": "\"Creating My First Sentiment Analysis Tool with Node.js\"",
+  "license": "ISC",
+  "author": "mendelssohnusaic",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}

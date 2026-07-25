@@ -1,7 +1,7 @@
 {
   "name": "sentiment_journal",
   "version": "1.0.0",
-  "description": "\"Creating My First Sentiment Analysis Tool with Node.js\"",
+  "description": "Creating My First Sentiment Analysis Tool with Node.js",
   "license": "ISC",
   "author": "mendelssohnusaic",
   "type": "module",

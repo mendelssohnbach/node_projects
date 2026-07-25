@@ -8,5 +8,14 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "spellchecker": "^3.7.1"
+  },
+  "allowScripts": {
+    "spellchecker@3.7.1": true
+  },
+  "devDependencies": {
+    "@types/spellchecker": "^3.5.2"
   }
 }

@@ -1,0 +1,9 @@
+services:
+  ubuntu-node:
+    build: .
+    container_name: ubuntu_node_dev
+    volumes:
+      - .:/app
+    working_dir: /app
+    tty: true
+    stdin_open: true

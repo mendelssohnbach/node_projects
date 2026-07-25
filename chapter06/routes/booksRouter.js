@@ -76,6 +76,28 @@ async function booksRouter(fastify, _opts) {
       reply.send(e);
     }
   });
+
+  // 6章 1
+  // 既存の書籍へのリクエストをカウントする、または新規作成する
+  fastify.post('/', async (request, reply) => {
+    const { title, author } = request.body;
+
+    try {
+      const existingBook = await Book.findOne({ where: { title } });
+
+      if (existingBook) {
+        existingBook.count += 1;
+        await existingBook?.save();
+        reply.send(existingBook);
+      } else {
+        const book = await Book.create({ title, author, count: 1 });
+        reply.send(book);
+      }
+    } catch (e) {
+      console.error('Error occurred:', e.message);
+      reply.send(e);
+    }
+  });
 }
 
 export default booksRouter;

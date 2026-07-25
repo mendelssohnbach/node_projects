@@ -1,8 +1,11 @@
 import booksRouter from './booksRouter.js';
 
-// 全てのルートをグループ化して登録するためのプライグイン関数
+/**
+ * 全てのルートをグループ化して登録するためのプラグイン関数
+ * @type {import('fastify').FastifyPluginAsync}
+ */
 async function routes(fastify, _opts) {
-  // 名前空はkん/books の下に books を登録する
+  // /books の下に booksRouter を登録する
   fastify.register(booksRouter, { prefix: '/books' });
 }
 

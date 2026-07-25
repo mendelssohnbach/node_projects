@@ -2,9 +2,16 @@ import formbody from '@fastify/formbody';
 import Fastify from 'fastify';
 import routes from './routes/index.js';
 
-// Fastifyをインスタンス化
+/**
+ * Fastifyアプリケーションインスタンス
+ * @type {import('fastify').FastifyInstance}
+ */
 const app = Fastify();
-// PORT定数
+
+/**
+ * サーバーの待受ポート番号
+ * @type {number}
+ */
 const PORT = 3000;
 
 // application/x-www-form-urlencoded 形式の解析
@@ -21,12 +28,9 @@ app.get('/', async (_request, reply) => {
 
 // 未定義ルートのリクエストを処理するハンドラーを定義
 app.setNotFoundHandler((request, reply) => {
-  // エラーを message と statusCode に分割代入
-  const { message, statusCode } = request.error || {};
-  // JSONエラーメッセージと関連ステータスコードで応答
-  reply.status(statusCode || 500).send({ message });
+  // 404エラーとして応答（NotFoundHandlerは未定義ルートへのアクセス時に実行されるため）
+  reply.status(404).send({ message: 'Not Found' });
 });
-
 try {
   // トップレベル await にてサーバー起動
   await app.listen({ port: PORT, host: '0.0.0.0' });

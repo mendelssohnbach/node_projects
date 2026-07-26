@@ -18,6 +18,7 @@
     "spellchecker@3.7.1": true
   },
   "devDependencies": {
-    "@types/spellchecker": "^3.5.2"
+    "@types/spellchecker": "^3.5.2",
+    "@types/stopword": "^2.0.3"
   }
 }

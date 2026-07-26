@@ -8,6 +8,6 @@
     ".vscode",
     ".vscode-insiders"
   ],
-  "ignoreWords": ["imgtext", "navbtn", "lorem", "ipsum", "dolor", "sit", "amet", "grat'"],
+  "ignoreWords": ["imgtext", "navbtn", "lorem", "ipsum", "dolor", "sit", "amet", "grat", "feling"],
   "words": ["precommit"]
 }

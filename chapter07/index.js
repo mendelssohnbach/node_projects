@@ -64,3 +64,11 @@ const stems = stemWords(tokens);
 const removedStopWords = removeStopwords(stems);
 // 変数 tokens 配列を出力/
 console.log(removedStopWords);
+
+const { SentimentAnalyzer, PorterStemmer } = natural;
+// ステミングの設定を含んだ新しいアナライザーをインスタンス化
+const analyzer = new SentimentAnalyzer('English', PorterStemmer, 'afinn');
+// getSentiment のパラメータに tokens を和s炊いて実行し、
+// 入力文字列のセンチメントを分席
+const sentimentResults = analyzer.getSentiment(tokens);
+console.log(sentimentResults);

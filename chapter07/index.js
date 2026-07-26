@@ -60,5 +60,5 @@ const correctedSpelling = correctSpelling(inputString);
 const tokens = tokenizeInput(correctedSpelling);
 // stemWords関数に配列変数tokesを渡し結果を stems 配列変数に代入
 const stems = stemWords(tokens);
-// 変数 tokens 配列を出力
+// 変数 tokens 配列を出力/
 console.log(stems);

@@ -10,6 +10,7 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
+    "natural": "^8.1.1",
     "spellchecker": "^3.7.1"
   },
   "allowScripts": {

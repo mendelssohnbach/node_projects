@@ -32,10 +32,15 @@ const correctSpelling = (inputString) => {
 };
 
 // 入力文字列をパラメータとして受け取る関数
-const tokenizerInput = (inputString) => {
+const tokenizeInput = (inputString) => {
   // 入力文字列を表すトークンを返す
   return tokenizer.tokenize(inputString);
 };
 
-// 入念文字列 inputString を引数として correctSpelling 関数を呼ぶ
-console.log(correctSpelling(inputString));
+// correctSpelling関数の結果を correctedSpelling 変数に代入
+const correctedSpelling = correctSpelling(inputString);
+// 変数 correctedSpelling の値を tokenizeInput 関数に渡し
+// 戻り値を変数 token に代入
+const tokens = tokenizeInput(correctedSpelling);
+// 変数 tokens 配列を出力
+console.log(tokens);

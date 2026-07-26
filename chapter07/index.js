@@ -58,5 +58,7 @@ const correctedSpelling = correctSpelling(inputString);
 // 変数 correctedSpelling の値を tokenizeInput 関数に渡し
 // 戻り値を変数 token に代入
 const tokens = tokenizeInput(correctedSpelling);
+// stemWords関数に配列変数tokesを渡し結果を stems 配列変数に代入
+const stems = stemWords(tokens);
 // 変数 tokens 配列を出力
-console.log(tokens);
+console.log(stems);

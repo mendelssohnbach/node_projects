@@ -1,4 +1,8 @@
+import natural from 'natural';
 import SpellChecker from 'spellchecker';
+
+// natural.WordTokenizerのインスタンス作成
+const tokenizer = new natural.WordTokenizer();
 
 // サンプル入力文字列の定義
 const inputString = 'I am feling grat!';
@@ -26,5 +30,12 @@ const correctSpelling = (inputString) => {
   // 入力テキストを再作成する
   return corrections.join(' ');
 };
+
+// 入力文字列をパラメータとして受け取る関数
+const tokenizerInput = (inputString) => {
+  // 入力文字列を表すトークンを返す
+  return tokenizer.tokenize(inputString);
+};
+
 // 入念文字列 inputString を引数として correctSpelling 関数を呼ぶ
 console.log(correctSpelling(inputString));

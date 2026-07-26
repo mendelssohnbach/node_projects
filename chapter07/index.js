@@ -1,2 +1,4 @@
-console.log('Hello from Ubuntu Container!');
-console.log(`Node.js version: ${process.version}`);
+import SpellChecker from 'spellchecker';
+
+const options = SpellChecker.getCorrectionsForMisspelling('grat');
+console.log(options);

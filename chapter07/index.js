@@ -37,6 +37,22 @@ const tokenizeInput = (inputString) => {
   return tokenizer.tokenize(inputString);
 };
 
+// 入力パラメータとして tokens を取る関数
+const stemWords = (tokens) => {
+  // 空の stems 配列を定義
+  const stems = [];
+  // 語幹を処理するために配列内の各トークンをループ
+  for (let token of tokens) {
+    // Porterステミングアルゴリズムを使って
+    // 単語の語幹を処理
+    const stem = natural.PorterStemmer.stem(token);
+    // 語幹を stems 配列に追加
+    stems.push(stem);
+  }
+  // 語幹の配列を返す
+  return stems;
+};
+
 // correctSpelling関数の結果を correctedSpelling 変数に代入
 const correctedSpelling = correctSpelling(inputString);
 // 変数 correctedSpelling の値を tokenizeInput 関数に渡し

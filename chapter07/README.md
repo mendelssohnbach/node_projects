@@ -94,9 +94,7 @@ console.log(options);
 
 ```terminal
 $ LANG=en_US.UTF-8 node index
-Debugger listening on ws://127.0.0.1:33237/c8215b6a-1047-44a8-9655-7951ca5278f6
-For help, see: https://nodejs.org/learn/getting-started/debugging
-Debugger attached.
+...
 [
   'frat',  'gray',  'rat',
   'grate', 'great', 'grant',
@@ -104,5 +102,14 @@ Debugger attached.
   'gnat',  'goat',  'grad',
   'drat',  'gram',  'ghat'
 ]
+Waiting for the debugger to disconnect...
+```
+
+stopword
+
+```terminal
+LANG=en_US.UTF-8 node index
+...
+[ 'fling', 'grate' ]
 Waiting for the debugger to disconnect...
 ```

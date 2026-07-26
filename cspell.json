@@ -18,7 +18,9 @@
     "amet",
     "grat",
     "feling",
-    "stemWords"
+    "stemWords",
+    "stopword",
+    "removeStopwords"
   ],
   "words": ["precommit"]
 }

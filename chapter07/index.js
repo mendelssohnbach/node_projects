@@ -1,5 +1,6 @@
 import natural from 'natural';
 import SpellChecker from 'spellchecker';
+import { removeStopwords } from 'stopword';
 
 // natural.WordTokenizerのインスタンス作成
 const tokenizer = new natural.WordTokenizer();
@@ -60,5 +61,6 @@ const correctedSpelling = correctSpelling(inputString);
 const tokens = tokenizeInput(correctedSpelling);
 // stemWords関数に配列変数tokesを渡し結果を stems 配列変数に代入
 const stems = stemWords(tokens);
+const removedStopWords = removeStopwords(stems);
 // 変数 tokens 配列を出力/
-console.log(stems);
+console.log(removedStopWords);

@@ -1,7 +1,6 @@
 import natural from 'natural';
 import prompt from 'prompt';
 import SpellChecker from 'spellchecker';
-import { removeStopwords } from 'stopword';
 
 // prompt を初期化して入浴を待つ
 prompt.start({});
@@ -10,9 +9,6 @@ prompt.message = '';
 
 // natural.WordTokenizerのインスタンス作成
 const tokenizer = new natural.WordTokenizer();
-
-// サンプル入力文字列の定義
-const inputString = 'I am feling grat!';
 
 // 入力文字列 inputString をパラメータとして取る関数
 const correctSpelling = (inputString) => {
@@ -38,43 +34,37 @@ const correctSpelling = (inputString) => {
   return corrections.join(' ');
 };
 
-// 入力文字列をパラメータとして受け取る関数
 const tokenizeInput = (inputString) => {
-  // 入力文字列を表すトークンを返す
   return tokenizer.tokenize(inputString);
 };
 
-// 入力パラメータとして tokens を取る関数
-const stemWords = (tokens) => {
-  // 空の stems 配列を定義
-  const stems = [];
-  // 語幹を処理するために配列内の各トークンをループ
-  for (let token of tokens) {
-    // Porterステミングアルゴリズムを使って
-    // 単語の語幹を処理
-    const stem = natural.PorterStemmer.stem(token);
-    // 語幹を stems 配列に追加
-    stems.push(stem);
+(async () => {
+  // アプリのロジックをラップするためのIIFEを定義
+  try {
+    // 起こり得るエラー処理のため try\catch ブロックでラップ
+    // description を使ってプロンプトを表示し、
+    // レスポンス値を変数 inputString に代入
+    const { inputString } = await prompt.get([
+      {
+        name: 'inputString',
+        description: 'How do you feel?',
+      },
+    ]);
+    // correctSpelling関数の結果を correctedSpelling 変数に代入
+    const correctedSpelling = correctSpelling(inputString);
+    // 変数 correctedSpelling の値を tokenizeInput 関数に渡し
+    // 戻り値を変数 token に代入
+    const tokens = tokenizeInput(correctedSpelling);
+    // 感情分析内必要な感情分析器: SentimentAnalyzer と
+    // 単語の語幹処理クラス PorterStemmer を分割代入
+    const { SentimentAnalyzer, PorterStemmer } = natural;
+    // ステミングの設定を含んだ新しいアナライザーをインスタンス化
+    const analyzer = new SentimentAnalyzer('English', PorterStemmer, 'afinn');
+    // getSentiment のパラメータに tokens を和s炊いて実行し、
+    // 入力文字列のセンチメントを分席
+    const sentimentResults = analyzer.getSentiment(tokens);
+    console.log(sentimentResults);
+  } catch (e) {
+    console.log(`An error occurred: ${e.message}`);
   }
-  // 語幹の配列を返す
-  return stems;
-};
-
-// correctSpelling関数の結果を correctedSpelling 変数に代入
-const correctedSpelling = correctSpelling(inputString);
-// 変数 correctedSpelling の値を tokenizeInput 関数に渡し
-// 戻り値を変数 token に代入
-const tokens = tokenizeInput(correctedSpelling);
-// stemWords関数に配列変数tokesを渡し結果を stems 配列変数に代入
-const stems = stemWords(tokens);
-const removedStopWords = removeStopwords(stems);
-// 変数 tokens 配列を出力/
-console.log(removedStopWords);
-
-const { SentimentAnalyzer, PorterStemmer } = natural;
-// ステミングの設定を含んだ新しいアナライザーをインスタンス化
-const analyzer = new SentimentAnalyzer('English', PorterStemmer, 'afinn');
-// getSentiment のパラメータに tokens を和s炊いて実行し、
-// 入力文字列のセンチメントを分席
-const sentimentResults = analyzer.getSentiment(tokens);
-console.log(sentimentResults);
+})();

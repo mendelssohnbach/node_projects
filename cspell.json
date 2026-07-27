@@ -20,7 +20,8 @@
     "feling",
     "stemWords",
     "stopword",
-    "removeStopwords"
+    "removeStopwords",
+    "afinn"
   ],
   "words": ["precommit"]
 }

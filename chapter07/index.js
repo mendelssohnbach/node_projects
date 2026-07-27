@@ -1,6 +1,12 @@
 import natural from 'natural';
+import prompt from 'prompt';
 import SpellChecker from 'spellchecker';
 import { removeStopwords } from 'stopword';
+
+// prompt を初期化して入浴を待つ
+prompt.start({});
+// プロンプトメッセージを消去
+prompt.message = '';
 
 // natural.WordTokenizerのインスタンス作成
 const tokenizer = new natural.WordTokenizer();

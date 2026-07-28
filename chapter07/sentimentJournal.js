@@ -38,6 +38,19 @@ class SentimentJournal {
       this.scores = results.map(({ score }) => score);
     }
   }
+
+  async analyzeSentiment() {
+    // クラスインスタンスの entry フィールドに値が代入されているかをチェック
+    if (!this.entry || this.entry === '') return;
+    // sentimentパッケk-字の analyze 関数でエントリを処理し、スコアを取得
+    const { score } = this.sentiment.analyze(this.entry);
+    // -1から1の間に正規化
+    const normalizedScore = Math.min(Math.max(score / 10, -1), 1);
+    // スコアがデータベースに保存されるのを待機
+    await this.saveScore(normalizedScore);
+    // 新しいスコアをクラスインストールの scores 配列フィールドに追加
+    this.scores.push(normalizedScore);
+  }
 }
 
 export default SentimentJournal;

@@ -2,6 +2,7 @@ import prompt from 'prompt';
 import Sentiment from 'sentiment';
 import SpellChecker from 'spellchecker';
 import { SentimentScore } from './db.js';
+import asciichart from 'asciichart';
 
 prompt.start();
 prompt.message = '';

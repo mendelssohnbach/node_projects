@@ -12,6 +12,7 @@
   "dependencies": {
     "natural": "^8.1.1",
     "prompt": "^1.3.0",
+    "sentiment": "^5.0.2",
     "sequelize": "^6.37.8",
     "spellchecker": "^3.7.1",
     "sqlite3": "^5.1.7",
@@ -22,6 +23,7 @@
   },
   "devDependencies": {
     "@types/prompt": "^1.1.9",
+    "@types/sentiment": "^5.0.4",
     "@types/spellchecker": "^3.5.2",
     "@types/stopword": "^2.0.3"
   }

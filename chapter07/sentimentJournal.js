@@ -75,6 +75,34 @@ class SentimentJournal {
     // スペルが修正されたユーザーレスポンスを this.entry に代入
     this.entry = this.correctSpelling(response);
   }
+
+  // 最新のスコアに基づいてブラフの色を設定する関数
+  setChartColor() {
+    // this.scores 配列にスコアが存在するかチェック
+    // 配列が空なら早期 return
+    if (!this.scores.length) return;
+    // his.scores 配列の最新の値を取得するために
+    // 配列内の最後の項目を取得する
+    const recentScore = this.scores[this.scores.length - 1];
+    // 最新のスコアが負の値であるかチェック
+    if (recentScore < 0) {
+      // 負の値であれば red を適用
+      chartConfig.colors = [asciichart.red];
+    } else {
+      chartConfig.colors = [asciichart.green];
+    }
+  }
+
+  // コンソールにグラフを表示する関数
+  printChart() {
+    // コンソールを見やすいように以前の表示をクリア
+    console.clear();
+    // グラフを表示する前に最新のスコアに基づいてグラウの色を設定
+    this.setChartColor();
+    // コンソールにグラフを表示する
+    // 現在の色の設定を使ってスコアを表示
+    console.log(asciichart.plot([this.scores], chartConfig));
+  }
 }
 
 export default SentimentJournal;

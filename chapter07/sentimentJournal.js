@@ -1,6 +1,10 @@
+import prompt from 'prompt';
 import Sentiment from 'sentiment';
 import SpellChecker from 'spellchecker';
 import { SentimentScore } from './db.js';
+
+prompt.start();
+prompt.message = '';
 
 class SentimentJournal {
   // SentimentJournalクラスの定義
@@ -50,6 +54,18 @@ class SentimentJournal {
     await this.saveScore(normalizedScore);
     // 新しいスコアをクラスインストールの scores 配列フィールドに追加
     this.scores.push(normalizedScore);
+  }
+
+  async promptEntry() {
+    // prompt.get がプロンプトに対するユーザーレスポンスを返すのを待機
+    const { response } = await prompt.get([
+      {
+        name: 'response',
+        description: 'How do you feel?',
+      },
+    ]);
+    // スペルが修正されたユーザーレスポンスを this.entry に代入
+    this.entry = this.correctSpelling(response);
   }
 }
 

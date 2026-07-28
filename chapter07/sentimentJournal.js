@@ -6,6 +6,14 @@ import { SentimentScore } from './db.js';
 prompt.start();
 prompt.message = '';
 
+// グラフの設定
+// -1から1までの範囲、行の高さ: 10
+const chartConfig = {
+  min: -1,
+  max: 1,
+  height: 10,
+};
+
 class SentimentJournal {
   // SentimentJournalクラスの定義
   constructor() {

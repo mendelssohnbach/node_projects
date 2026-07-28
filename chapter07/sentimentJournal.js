@@ -1,8 +1,8 @@
+import asciichart from 'asciichart';
 import prompt from 'prompt';
 import Sentiment from 'sentiment';
 import SpellChecker from 'spellchecker';
 import { SentimentScore } from './db.js';
-import asciichart from 'asciichart';
 
 prompt.start();
 prompt.message = '';
@@ -24,17 +24,27 @@ class SentimentJournal {
     this.entry = ''; // ユーザのエントリを格納
   }
 
+  // 入力された文字列のスペルチェックを行い、誤りがあれば自動修正するメソッド
   correctSpelling(inputString) {
+    // 文字列を半角スペースで区切り、単語の配列に分解する
     const words = inputString.split(' ');
+    // 修正後の単語を格納するための空の配列を用意する
     const corrections = [];
+
+    // 分解した単語を1つずつ順番に処理する
     for (let word of words) {
+      // 単語のスペルが間違っているかどうかを判定する
       if (SpellChecker.isMisspelled(word)) {
+        // 修正候補の単語リストを取得する
         const options = SpellChecker.getCorrectionsForMisspelling(word);
+        // 最も適切とされる最初の候補（インデックス0）を配列に追加する
         corrections.push(options[0]);
       } else {
+        // スペルが正しい場合は、そのままの単語を配列に追加する
         corrections.push(word);
       }
     }
+    // 処理した単語の配列を、再び半角スペースで連結して1つの文字列として返す
     return corrections.join(' ');
   }
 

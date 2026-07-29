@@ -24,25 +24,44 @@ class SentimentJournal {
     this.entry = ''; // ユーザのエントリを格納
   }
 
+  // 7 1
   // 入力された文字列のスペルチェックを行い、誤りがあれば自動修正するメソッド
-  correctSpelling(inputString) {
+  async correctSpelling(inputString) {
     // 文字列を半角スペースで区切り、単語の配列に分解する
     const words = inputString.split(' ');
     // 修正後の単語を格納するための空の配列を用意する
     const corrections = [];
 
+    // スペルミスが存在するかどうかを管理するフラグ
+    let hasMisspelling = false;
+
     // 分解した単語を1つずつ順番に処理する
     for (let word of words) {
       // 単語のスペルが間違っているかどうかを判定する
       if (SpellChecker.isMisspelled(word)) {
+        // スペルミス検知フラグを真にする
+        hasMisspelling = true;
         // 修正候補の単語リストを取得する
         const options = SpellChecker.getCorrectionsForMisspelling(word);
-        // 最も適切とされる最初の候補（インデックス0）を配列に追加する
-        corrections.push(options[0]);
+
+        if (options.length > 0) {
+          // 修正候補がある場合、最初の候補（最も確実性の高いもの）に置換してログ出力
+          console.log(`Modify: "${word}" → "${options[0]}"`);
+          corrections.push(options[0]);
+        } else {
+          // 修正候補が見つからない場合、元の単語をそのまま保持
+          console.log(`No corrections found for: '${word}`);
+          corrections.push(word);
+        }
       } else {
         // スペルが正しい場合は、そのままの単語を配列に追加する
         corrections.push(word);
       }
+    }
+
+    // つでもスペルミスがあった場合、画面のログを読みやすくするため2秒間待機
+    if (hasMisspelling) {
+      await new Promise((resolve) => setTimeout(resolve, 2000));
     }
     // 処理した単語の配列を、再び半角スペースで連結して1つの文字列として返す
     return corrections.join(' ');

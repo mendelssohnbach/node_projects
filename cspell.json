@@ -21,7 +21,8 @@
     "stemWords",
     "stopword",
     "removeStopwords",
-    "afinn"
+    "afinn",
+    "asciichart"
   ],
   "words": ["precommit"]
 }

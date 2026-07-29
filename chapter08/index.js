@@ -5,7 +5,14 @@ const transporter = createTransport({
   service: 'gmail', // メールサービスの割当
   auth: {
     // メールアドレスとアプリパスワードを追加
-    user: 'yasuji.nakanihsi.jp@gmail.com',
+    user: 'yasuji.nakanishi.jp@gmail.com',
     pass: 'urng dusc wbmz aoex',
   },
 });
+
+const mailOptions = {
+  // メール今テンスの設定
+  from: 'yasuji.nakanishi.jp@gmail.com',
+  to: 'mendelssohnusaic@gmail.com',
+  subject: 'Welcome to Inn Box',
+};

@@ -1,11 +1,12 @@
 import { createTransport } from 'nodemailer';
 
-const html = `<thml>
-<body>
-<h1>
-Confirm your email
-</h1>
-</body>
+const html = `
+<html>
+  <body>
+    <h1>
+    Confirm your email
+    </h1>
+  </body>
 </html>
 `;
 

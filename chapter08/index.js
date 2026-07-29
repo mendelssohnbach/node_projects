@@ -1,5 +1,14 @@
 import { createTransport } from 'nodemailer';
 
+const html = `<thml>
+<body>
+<h1>
+Confirm your email
+</h1>
+</body>
+</html>
+`;
+
 // createTransport のインスタンスを割り当てる
 const transporter = createTransport({
   service: 'gmail', // メールサービスの割当
@@ -14,7 +23,8 @@ const mailOptions = {
   // メールインスタンスの設定
   from: 'yasuji.nakanishi.jp@gmail.com',
   to: 'mendelssohnusaic@gmail.com',
-  subject: 'Welcome to Inn Box',
+  subject: 'Welcome to Inn Box!',
+  html,
 };
 
 // 電子メールを送信する関数

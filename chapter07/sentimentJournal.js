@@ -50,7 +50,7 @@ class SentimentJournal {
           corrections.push(options[0]);
         } else {
           // 修正候補が見つからない場合、元の単語をそのまま保持
-          console.log(`No corrections found for: '${word}`);
+          console.log(`No corrections found for: "${word}"`);
           corrections.push(word);
         }
       } else {
@@ -103,7 +103,7 @@ class SentimentJournal {
       },
     ]);
     // スペルが修正されたユーザーレスポンスを this.entry に代入
-    this.entry = this.correctSpelling(response);
+    this.entry = await this.correctSpelling(response);
   }
 
   // 最新のスコアに基づいてブラフの色を設定する関数
@@ -123,6 +123,13 @@ class SentimentJournal {
     }
   }
 
+  // ラベル付けされたセンチメントカテゴリを返す
+  getSentimentLabel(score) {
+    if (score > 0.3) return 'Positive';
+    if (score < -0.3) return 'Negative';
+    return 'Neutral';
+  }
+
   // コンソールにグラフを表示する関数
   printChart() {
     // コンソールを見やすいように以前の表示をクリア
@@ -132,6 +139,10 @@ class SentimentJournal {
     // コンソールにグラフを表示する
     // 現在の色の設定を使ってスコアを表示
     console.log(asciichart.plot([this.scores], chartConfig));
+
+    const recentScore = this.scores[this.scores.length - 1];
+    const label = this.getSentimentLabel(recentScore);
+    console.log(`\n--- Sentiment: ${label} (Score: ${recentScore}) ---`);
   }
 }
 

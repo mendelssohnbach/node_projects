@@ -13,3 +13,32 @@ try {
 } catch (error) {
   console.error('Unable to connect to the database;', error);
 }
+
+// Sequelizeモデル Leadを定義
+const Lead = db.define(
+  'Lead',
+  {
+    // 形式バリデーション付きのユニークな emailフィールドを宣言
+    email: {
+      type: Sequelize.STRING,
+      unique: true,
+      validate: {
+        isEmail: true,
+      },
+    },
+    // verifiedフィールドを追加し、デフォルト値: false
+    verified: {
+      type: Sequelize.BOOLEAN,
+      defaultValue: false,
+    },
+    // lastCampaignフィールドを追加
+    lastCampaign: {
+      type: Sequelize.STRING,
+    },
+  },
+  {},
+);
+
+// データベースとの接続時に、このモデルと同期
+await Lead.sync();
+export default Lead;

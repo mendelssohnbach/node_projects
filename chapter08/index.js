@@ -30,6 +30,30 @@ app.post('/subscribe', async (request, reply) => {
   reply.send({ message: 'ok' });
 });
 
+// メールアドレスをURLパラメータとして処理するルートを追加
+app.get('/verify/:email', async (request, reply) => {
+  // リクエスストの params から email を構造分解
+  const { email } = request.params;
+  try {
+    // リクエスト内のメールアドレスによって Lead を検索
+    const lead = await Lead.findOne({ where: { email } });
+    // Lead が見つかったをチェック
+    if (lead) {
+      // Lead が見つかれば verified フィールドを変更
+      lead.verified = true;
+      // 変更した Lead インスタンスを保存
+      await lead.save();
+      // メールアドレスが検証されたことを示す確認メールを送信
+      console.log(`${email} is verified`);
+      await sendMail(email, confirmationMail());
+    }
+  } catch (e) {
+    console.log('Could not verify the Lead', e.message);
+    // メールアドレスを検証できなかったことを通知
+    reply.send({ message: 'Unable to verify.' });
+  }
+});
+
 const port = process.env.PORT || 3000;
 
 try {

@@ -11,9 +11,14 @@
   },
   "dependencies": {
     "fastify": "^5.10.0",
-    "nodemailer": "^9.0.3"
+    "nodemailer": "^9.0.3",
+    "sequelize": "^6.37.8",
+    "sqlite3": "^5.1.7"
   },
   "devDependencies": {
     "@types/nodemailer": "^8.0.1"
+  },
+  "allowScripts": {
+    "sqlite3@5.1.7": true
   }
 }

@@ -54,6 +54,28 @@ app.get('/verify/:email', async (request, reply) => {
   }
 });
 
+// 新しいキャンペーン追跡ルート
+// campaignKey tお email パラメートぉ受けとる
+app.get('/campaign/:campaignKey/user/:email/image.png', async (request, reply) => {
+  // リクエストから email と campaignKey を分割代入
+  const { email, campaignKey } = request.params;
+  try {
+    // メールアドレスに合致する見込み客が存在するかをチェック
+    const lead = await Lead.findOne({ where: { email } });
+    if (lead) {
+      // 見込み客が存在する場合: lastCampaign を campaignKey に
+      // 更新してレコードを保存
+      lead.lastCampaign = campaignKey;
+      await lead.save();
+      // 特定のキャンペーンのメールコンテンツが閲覧されたことを出力
+      console.log(`${email} opened ${campaignKey}`);
+    }
+  } catch (e) {
+    console.log(`An error occurred`, e.message);
+  }
+  reply.send({ message: 'ok' });
+});
+
 const port = process.env.PORT || 3000;
 
 try {

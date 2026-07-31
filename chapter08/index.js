@@ -3,6 +3,9 @@ import Fastify from 'fastify';
 import Lead from './db.js';
 import { campaignMail, confirmationMail, welcomeMail } from './mailTemplates.js';
 import { sendMail } from './services/mailer.js';
+import { schedule } from './services/scheduler.js';
+
+schedule({ second: 30 });
 
 const app = Fastify();
 // application/x-www-urlencoded データを含んだ

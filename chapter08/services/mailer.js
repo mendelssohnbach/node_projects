@@ -5,15 +5,15 @@ const transporter = createTransport({
   service: 'gmail', // メールサービスの割当
   auth: {
     // メールアドレスとアプリパスワードを追加
-    user: 'yasuji.nakanishi.jp@gmail.com',
-    pass: 'urng dusc wbmz aoex',
+    user: 'MY_ADDRESS@gmail.com',
+    pass: 'XXXX XXXX XXXX XXXX',
   },
 });
 
 // 引数 to(メールアドレス)と html を取る関数
 export const sendMail = async (to, html) => {
   const mailOptions = {
-    from: 'yasuji.nakanishi.jp@gmail.com',
+    from: 'MY_ADDRESS@gmail.com',
     to,
     subject: 'Email from Inn Box!',
     html,

@@ -83,8 +83,8 @@ const port = process.env.PORT || 3000;
 
 try {
   sendMail(
-    'yasuji.nakanishi.Jp@gmail.com',
-    campaignMail('Special Promotion', 'promo1', 'yasuji.nakanishi.Jp@gmail.com'),
+    'MY_ADDRESS@gmail.com',
+    campaignMail('Special Promotion', 'promo1', 'MY_ADDRESS@gmail.com'),
   );
   // サーバーを起動
   await app.listen({ port, host: '0.0.0.0' });

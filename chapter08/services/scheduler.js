@@ -8,8 +8,8 @@ export const schedule = (timeOptions) => {
   scheduleJob(timeOptions, async () => {
     await sendMail(
       // スケジュールされた時間にメール送信
-      'Yasuji.Nakanishi.Jp@gmail.com',
-      campaignMail('Special Promotion', 'promo1', 'Yasuji.Nakanishi.Jp@gmail.com'),
+      'MY_ADDRESS@gmail.com',
+      campaignMail('Special Promotion', 'promo1', 'MY_ADDRESS@gmail.com'),
     );
   });
 };

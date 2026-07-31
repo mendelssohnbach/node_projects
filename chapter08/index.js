@@ -1,7 +1,7 @@
 import formBody from '@fastify/formbody';
 import Fastify from 'fastify';
 import Lead from './db.js';
-import { welcomeMail } from './mailTemplates.js';
+import { campaignMail, confirmationMail, welcomeMail } from './mailTemplates.js';
 import { sendMail } from './services/mailer.js';
 
 const app = Fastify();
@@ -79,6 +79,10 @@ app.get('/campaign/:campaignKey/user/:email/image.png', async (request, reply) =
 const port = process.env.PORT || 3000;
 
 try {
+  sendMail(
+    'yasuji.nakanishi.Jp@gmail.com',
+    campaignMail('Special Promotion', 'promo1', 'yasuji.nakanishi.Jp@gmail.com'),
+  );
   // サーバーを起動
   await app.listen({ port, host: '0.0.0.0' });
   console.log(`Server running at http://localhost:${port}`);

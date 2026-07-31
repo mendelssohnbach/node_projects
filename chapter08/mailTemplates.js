@@ -21,3 +21,14 @@ export const welcomeMail = () => {
   const content = ` <h1>Welcome to Inn Box!</h1>`;
   return htmlTemplate(content);
 };
+
+// 動的なテキスト/キャンペーンキー/メールアドレスを
+// 受け取るメールテンプレート感s縫う
+export const campaignMail = (campaignText, campaignKey, email) => {
+  // 動的なキャンペーン追跡ルートから取得する画像のタブを追加
+  const content = `
+    <h1>${campaignText}</h1>
+    <img src="http://localhost:3000/campaign/${campaignKey}/user/${email}/image.png" style="display:none">
+  `;
+  return htmlTemplate(content);
+};

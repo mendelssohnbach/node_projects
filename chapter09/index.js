@@ -1,3 +1,5 @@
+// エラーが解消しない
+
 // import { browser } from "globals";
 import puppeteer from 'puppeteer-extra';
 import StealthPlugin from 'puppeteer-extra-plugin-stealth';

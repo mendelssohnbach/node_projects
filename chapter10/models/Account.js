@@ -12,6 +12,22 @@ class Account extends Sequelize.Model {
     // findOne クエリを実行し、単一のアカウントレコードを検索
     return await this.findOne({ where: { username: lowerCaseUsername } });
   }
+
+  // username/password を受け取る register 関数
+  static async register(username, password) {
+    // 既存の Account レコードが存在するかデータベースをチェック
+    const existingAccount = await this.findByUsername(username);
+    if (existingAccount) {
+      // アカウントがすでに存在する場合はエラーを投げる
+      throw new Error('Account already exists');
+    }
+    // this.build 関数を使って username フィールドを持つ
+    // Account の新しいインスタンスを作成
+    const account = this.build({ username });
+    // setPassword 関数を呼び出し、ハッシュ化したパスワードを保存
+    account.setPassword(password);
+    return await account.save();
+  }
 }
 
 // Account クラスを初期化

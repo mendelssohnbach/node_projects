@@ -1,0 +1,20 @@
+import fastifyFormbody from '@fastify/formbody';
+import fastifyView from '@fastify/view';
+import Fastify from 'fastify';
+import handlebars from 'handlebars';
+
+// Fastify から app をインスタンス化
+const app = Fastify();
+// デフォルトポートを正義
+const PORT = 3000;
+const PUBLIC_HOST = process.env.APP_HOST || 'localhost';
+const PUBLIC_PORT = process.env.APP_PORT || PORT;
+
+// application/x-www-from-urlencoded のペイロード解析のために
+// formbody プライグインを登録
+await app.register(fastifyFormbody);
+// view プライグインを登録し、レンダリングエンジンとルートを定義
+await app.register(fastifyView, {
+  engine: { handlebars },
+  root: 'views',
+});

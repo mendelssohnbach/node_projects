@@ -46,6 +46,20 @@
                 <label class="form-label" for="passwordInput">
                     Password
                 </label>
+                {{!-- 条件に応じて表示される Confirm Password フィールドを追加 --}}
+                {{#if showExtraFields}}
+                <div class="form-outline mb-4">
+                    <input
+                        type="password"
+                        name="confirmPassword"
+                        id="confirmPasswordInput"
+                        class="form-control"
+                    />
+                    <label class="form-label" for="confirmPasswordInput">
+                        Confirm Password
+                    </label>
+                </div>
+                {{/if}}
             </div>
             <div class="row mb-4">
                 <div class="col">

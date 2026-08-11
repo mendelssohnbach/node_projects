@@ -51,6 +51,34 @@ app.get('/', async (request, reply) => {
   return reply.view('index', formVars);
 });
 
+// users オブジェクト定義
+const users = {};
+
+// /account ルートを作成
+// 新しいユーザーのデータを受け取る
+app.post('/account', async (request, reply) => {
+  // リクエストボディから username/password を分割代入
+  const { username, password } = request.body;
+  // username をキーとして使い、パスワードを users オブジェクトに保存
+  users[username] = password;
+  // アカウントの作成されたことを JSONレスポンスで送信
+  return reply.send({ message: 'Account created.' });
+});
+
+// /auth ルートの作成
+// 既存のユーザー名を確認する
+app.post('/auth', async (request, reply) => {
+  const { username, password } = request.body;
+  // users オブジェクトの中に username キーが存在し、かつ
+  // 登録されているパスワードと入力したパスワードが厳密一致している場合
+  // ログインが有効な場合は、成功のメッセージを送信
+  if (users[username] && users[username] === password) {
+    return reply.send({ message: 'Logged in.' });
+  }
+  // 認証が失敗した場合は、ログインページにリダイレクト
+  return reply.redirect('/?page=login');
+});
+
 try {
   await app.listen({ port: PORT, host: '0.0.0.0' });
   // サーバーを起動しURLを出力

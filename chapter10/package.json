@@ -1,0 +1,38 @@
+{
+  "name": "app_authentication",
+  "version": "1.0.0",
+  "description": "Login authentication Node app with Fastify and Passport.js",
+  "license": "ISC",
+  "author": "mendelssohnusaic",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node --env-file=.env index.js",
+    "dev": "node --watch index.js",
+    "node:env": "node --env-file=.env"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.0.2",
+    "@fastify/formbody": "^8.0.0",
+    "@fastify/passport": "^3.0.2",
+    "@fastify/session": "^11.1.1",
+    "@fastify/view": "^10.0.0",
+    "fastify": "^5.8.2",
+    "handlebars": "^4.7.8",
+    "jsonwebtoken": "^9.0.3",
+    "passport": "^0.7.0",
+    "passport-jwt": "^4.0.1",
+    "passport-local": "^1.0.0",
+    "sequelize": "^6.37.7",
+    "sqlite3": "^5.1.7"
+  },
+  "allowScripts": {
+    "sqlite3@5.1.7": true
+  },
+  "devDependencies": {
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/passport": "^1.0.17",
+    "@types/passport-jwt": "^4.0.1",
+    "@types/passport-local": "^1.0.38"
+  }
+}

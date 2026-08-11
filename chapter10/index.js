@@ -40,8 +40,15 @@ await app.register(fastifyView, {
 
 // デフォルトパスへの GET リクエストルートを定義
 app.get('/', async (request, reply) => {
-  // プレーンテキストで応答
-  reply.send('Welcome');
+  // リクエストパラメーターから page キーを分割代入
+  const { page } = request.query;
+  // 鍵と中身をセットで見分ける
+  console.log('現在のページ:', page, '取得したデータ:', loginFormVars[page]);
+  // formVars を page のクエリパラメーターに合致する値として定義するか
+  // またはデフォルトの signup ページの値として定義
+  const formVars = loginFormVars[page] || loginFormVars.signup;
+  // 動的な値を使って index.hbs ページをレンダリング
+  return reply.view('index', formVars);
 });
 
 try {

@@ -18,3 +18,22 @@ await app.register(fastifyView, {
   engine: { handlebars },
   root: 'views',
 });
+
+// デフォルトパスへの GET リクエストルートを定義
+app.get('/', async (request, reply) => {
+  // プレーンテキストで応答
+  reply.send('Welcome');
+});
+
+try {
+  await app.listen({ port: PORT, host: '0.0.0.0' });
+  // サーバーを起動しURLを出力
+  console.log(`App listening on http://${PUBLIC_HOST}:${PUBLIC_PORT}`);
+} catch (err) {
+  if (err instanceof Error) {
+    console.error(err.message);
+    process.exit(1);
+  } else {
+    console.log('Unknown error', err);
+  }
+}

@@ -10,6 +10,25 @@ const PORT = 3000;
 const PUBLIC_HOST = process.env.APP_HOST || 'localhost';
 const PUBLIC_PORT = process.env.APP_PORT || PORT;
 
+const loginFormVars = {
+  // signup キーは新規登録ページに必要なすべてのページ変数にマッピングされる
+  signup: {
+    title: 'Sign up',
+    message: 'Already have an account?',
+    route: '/account',
+    switchPage: 'login',
+    showExtraFields: true,
+  },
+  login: {
+    // login キーは新規登録ページに必要なすべてのページ変数にマッピングされる
+    title: 'Log in',
+    message: 'Need to create an account?',
+    route: '/auth',
+    switchPage: 'signup',
+    showExtraFields: false,
+  },
+};
+
 // application/x-www-from-urlencoded のペイロード解析のために
 // formbody プライグインを登録
 await app.register(fastifyFormbody);

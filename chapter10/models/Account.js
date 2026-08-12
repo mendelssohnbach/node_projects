@@ -1,4 +1,5 @@
 import crypto from 'crypto';
+import { Strategy as LocalStrategy } from 'passport-local';
 import dbConfig from '../db.js';
 
 // dbConfig を Sequelize/db インスタンスに分割代入
@@ -118,6 +119,13 @@ class Account extends Sequelize.Model {
       // データベースエラーが発生した場合は、コールバック関数 done に渡す
       done(err);
     }
+  }
+
+  // LocalStrategy の新しいインスタンスを返すクラスメソッド
+  static genStrategy() {
+    // passportAuthenticate クラスメソッドを使って
+    // 新しい LocalStrategy を返す
+    return new LocalStrategy(this.passportAuthenticate());
   }
 }
 

@@ -70,6 +70,34 @@ class Account extends Sequelize.Model {
     // ハッシュ値が一致する場合は true を返す
     return currentHash === hash;
   }
+
+  // 認証戦略のコールバックを返す静的メソッド
+  static passportAuthenticate() {
+    // この非同期関数は Passport.js によってログイン試行時に使われる
+    return async (username, password, done) => {
+      try {
+        // ユーザー名でユーザーアカウントを検索
+        const account = await this.findByUsername(username);
+        if (!account) {
+          // 見つからない場合に返すメッセージ
+          return done(null, false, { message: 'User not found' });
+        }
+
+        // インスタンスの authenticate メソッドを呼び出しパスワードを認証
+        const isValid = account.authenticate(password);
+        if (isValid) {
+          // 有効であれば認証されたアカウントを使って done を呼び出す
+          return done(null, account);
+        } else {
+          // 無効であれば失敗のメッセージを使って done を呼び出す
+          return done(null, false, { message: 'Password incorrect' });
+        }
+      } catch (err) {
+        // 予期しないエラーはすべて処理して返す
+        return done(err);
+      }
+    };
+  }
 }
 
 // Account クラスを初期化

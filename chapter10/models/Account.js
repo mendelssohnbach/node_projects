@@ -52,6 +52,24 @@ class Account extends Sequelize.Model {
       throw new Error('Unable to hash password.', { cause: err });
     }
   }
+
+  // 引数として password を受け取る authenticate 関数
+  authenticate(password) {
+    // Account インスタンスから salt/hash を分割代入
+    const { salt, hash } = this;
+    // 続行する前にアカウントが有効な salt を持っているかをチェック
+    if (!salt) {
+      throw new Error('No salt found');
+    }
+
+    // ハッシュ化関数 pbkdf2Sync を使って hashRaw 値を生成
+    const hashRaw = crypto.pbkdf2Sync(password, salt, 12000, 64, 'sha512');
+    // hashRaw 値を HEX 文字列に変換
+    const currentHash = Buffer.from(hashRaw).toString('hex');
+
+    // ハッシュ値が一致する場合は true を返す
+    return currentHash === hash;
+  }
 }
 
 // Account クラスを初期化

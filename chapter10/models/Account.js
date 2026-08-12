@@ -1,3 +1,4 @@
+import crypto from 'crypto';
 import dbConfig from '../db.js';
 
 // dbConfig を Sequelize/db インスタンスに分割代入
@@ -27,6 +28,29 @@ class Account extends Sequelize.Model {
     // setPassword 関数を呼び出し、ハッシュ化したパスワードを保存
     account.setPassword(password);
     return await account.save();
+  }
+
+  // プレーンテキストの password を受け取る setPassword 関数
+  setPassword(password) {
+    if (!password) {
+      throw new Error('No password supplied.');
+    }
+    try {
+      // salt のためにランダムなバイトの集まりを生成
+      const bufferBytes = crypto.randomBytes(32);
+      // HEX に変換した文字列を salt の値に割当
+      const salt = bufferBytes.toString('hex');
+      // ハッシュ値を生成
+      // ハッシュ化反復回数: 12000 バイト長: 64 ハッシュ化アルゴリズム: sha512
+      const hashRaw = crypto.pbkdf2Sync(password, salt, 12000, 64, 'sha512');
+      // hash の文字列を account インスタンスに保存
+      this.set('hash', Buffer.from(hashRaw).toString('hex'));
+      // salt の文字列を account インスタンスに保存
+      this.set('salt', salt);
+    } catch (err) {
+      // ハッシュ化プロセスで発生したエラーを投げる
+      throw new Error('Unable to hash password.', { cause: err });
+    }
   }
 }
 

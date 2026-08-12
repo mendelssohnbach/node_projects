@@ -3,6 +3,11 @@ import fastifyView from '@fastify/view';
 import Fastify from 'fastify';
 import handlebars from 'handlebars';
 
+import fastifyCookie from '@fastify/cookie';
+import fastifyPassport from '@fastify/passport';
+import fastifySession from '@fastify/session';
+import Account from './models/Account.js';
+
 // Fastify から app をインスタンス化
 const app = Fastify();
 // デフォルトポートを正義
@@ -29,6 +34,7 @@ const loginFormVars = {
   },
 };
 
+// Top-level await 宣言
 // application/x-www-from-urlencoded のペイロード解析のために
 // formbody プライグインを登録
 await app.register(fastifyFormbody);
@@ -37,6 +43,44 @@ await app.register(fastifyView, {
   engine: { handlebars },
   root: 'views',
 });
+
+// cookie を解析するプラグインを登録
+await app.register(fastifyCookie);
+// セッションプラグインを登録
+await app.register(fastifySession, {
+  // 改ざんを防ぐための秘密鍵
+  secret: process.env.APP_SECURE_KEY,
+  // ユーザーのブラウザに保存する cookie
+  cookie: {
+    // true: HTTPS/false: HTTP
+    secure: false,
+    // cookie の有効期限: 24時間
+    maxAge: 1000 * 60 * 60 * 24,
+  },
+  // 未初期化セッションはセッションデータを保存しない
+  saveUninitialized: false,
+  // セッションデータに変更のない場合は、保存しない
+  resave: false,
+});
+
+// Passport の初期化ミドルウェアを登録
+await app.register(fastifyPassport.initialize());
+// Passport のセッションミドルウェアを secureSession() を介して登録
+await app.register(fastifyPassport.secureSession());
+
+// ユーザー名を直接返す非同期のシリアライズ関数を登録
+fastifyPassport.registerUserSerializer(async (user, request) => user.username);
+// アカウントまたはエラーを投げる、非同期のデシリアライズ関数を登録
+fastifyPassport.registerUserDeserializer(async (username, request) => {
+  const account = await Account.findByUsername(username);
+  if (!account) {
+    throw new Error('User not found');
+  }
+  return account;
+});
+
+// カスタムローカルログイン戦略を登録
+fastifyPassport.use('local', Account.genStrategy());
 
 // デフォルトパスへの GET リクエストルートを定義
 app.get('/', async (request, reply) => {

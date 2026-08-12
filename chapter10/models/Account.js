@@ -98,6 +98,27 @@ class Account extends Sequelize.Model {
       }
     };
   }
+
+  static serializeUser(account, done) {
+    const { username } = account;
+    done(null, username);
+  }
+
+  static async deserializeUser(username, done) {
+    try {
+      const foundAccount = await this.findByUsername(username);
+      if (!foundAccount) {
+        // 一致するアカウントが見つからなければエラーを返す
+        return done(new Error('User not found'));
+      }
+      // 見つかったアカウントを Passport.js の
+      // セッションデシリアライズ関数に渡す
+      done(null, foundAccount);
+    } catch (err) {
+      // データベースエラーが発生した場合は、コールバック関数 done に渡す
+      done(err);
+    }
+  }
 }
 
 // Account クラスを初期化

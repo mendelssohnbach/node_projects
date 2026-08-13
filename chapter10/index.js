@@ -96,31 +96,56 @@ app.get('/', async (request, reply) => {
 });
 
 // users オブジェクト定義
-const users = {};
+// const users = {};
 
 // /account ルートを作成
-// 新しいユーザーのデータを受け取る
+// 新規ユーザーの登録
 app.post('/account', async (request, reply) => {
   // リクエストボディから username/password を分割代入
   const { username, password } = request.body;
-  // username をキーとして使い、パスワードを users オブジェクトに保存
-  users[username] = password;
-  // アカウントの作成されたことを JSONレスポンスで送信
-  return reply.send({ message: 'Account created.' });
+  try {
+    // 与えられた認証情報を使って新しいアカウントの登録を試みる
+    await Account.register(username, password);
+    // 登録に成功したら成功のメッセージを応答
+    return reply.send({ message: 'Account created.' });
+  } catch (err) {
+    // アカウント作成に失敗した場合、
+    // エラーメッセージとステータスコード400を返す
+    return reply.code(400).send({
+      message: 'Account creation failed.',
+      error: err.message,
+    });
+  }
 });
 
 // /auth ルートの作成
 // 既存のユーザー名を確認する
+// ログインを処理する認証ルートの定義
 app.post('/auth', async (request, reply) => {
-  const { username, password } = request.body;
-  // users オブジェクトの中に username キーが存在し、かつ
-  // 登録されているパスワードと入力したパスワードが厳密一致している場合
-  // ログインが有効な場合は、成功のメッセージを送信
-  if (users[username] && users[username] === password) {
-    return reply.send({ message: 'Logged in.' });
-  }
-  // 認証が失敗した場合は、ログインページにリダイレクト
-  return reply.redirect('/?page=login');
+  // Passport.js の authenticate メソッドを呼び出す
+  // リクエストを処理する関数を返す
+  return fastifyPassport.authenticate(
+    'local',
+    { authInfo: false },
+    async (request, reply, err, user) => {
+      if (err || !user) {
+        // 認証に失敗した場合は、401(Unauthorized)のJSONレスポンスを返す
+        return reply.code(401).send({
+          message: 'Authentication failed',
+          error: 'Invalid username or password',
+        });
+      }
+      // 認証に成功したユーザーをログイン状態にし、セッションに保存
+      await request.logIn(user);
+      // 成功のメッセージとログインしたユーザー名を使って応答
+      return reply.send({
+        message: 'Logged in',
+        username: user.username,
+      });
+    },
+    // Passport.js の authenticate が返す関数に
+    // 現在の request/reply を渡して実行
+  )(request, reply);
 });
 
 try {

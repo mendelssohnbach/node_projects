@@ -1,4 +1,6 @@
 import crypto from 'crypto';
+import jwt from 'jsonwebtoken';
+import { ExtractJwt, Strategy as JWTStrategy } from 'passport-jwt';
 import { Strategy as LocalStrategy } from 'passport-local';
 import dbConfig from '../db.js';
 
@@ -126,6 +128,44 @@ class Account extends Sequelize.Model {
     // passportAuthenticate クラスメソッドを使って
     // 新しい LocalStrategy を返す
     return new LocalStrategy(this.passportAuthenticate());
+  }
+
+  // Passport の新しいJWT戦略を返すメソッド
+  static genJWTStrategy() {
+    // Bearer トークンを認証するための新しい
+    // JWTStrategy インスタンスを返す
+    return new JWTStrategy(
+      {
+        // リクエストの Authorization ヘッダーから JWT トークンを抽出
+        jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
+        // トークンを検証するために安全なシークレットキーを使用
+        secretOrKey: process.env.JWT_SECRET || 'SECRET_KEY',
+      },
+      async (jwtPayload, done) => {
+        try {
+          // トークンのペイロード内のユーザ名と
+          // 一致するアカウントをデータベースから検索
+          const account = await this.findByUsername(jwtPayload.username);
+          if (account) {
+            // 一致すればリクエストを認証
+            return done(null, account);
+          }
+          // 一致するものがなかった場合は、認証を拒否
+          return done(null, false, { message: 'User not found' });
+        } catch (err) {
+          // エラーの場合は、エラーオブジェクトを渡して done を呼び出す
+          return done(err);
+        }
+      },
+    );
+  }
+
+  // 署名付きトークンを生成するメソッド
+  signJWT() {
+    const { username } = this;
+    // アカウントの username がエンコードされた
+    // 署名付き JWT を返す
+    return jwt.sign({ username }, process.env.JWT_SECRET || 'SECRET_KEY');
   }
 }
 

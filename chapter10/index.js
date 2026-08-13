@@ -81,6 +81,8 @@ fastifyPassport.registerUserDeserializer(async (username, request) => {
 
 // カスタムローカルログイン戦略を登録
 fastifyPassport.use('local', Account.genStrategy());
+// JWT 認証ログイン戦略
+fastifyPassport.use('jwt', Account.genJWTStrategy());
 
 // デフォルトパスへの GET リクエストルートを定義
 app.get('/', async (request, reply) => {
@@ -147,6 +149,32 @@ app.post('/auth', async (request, reply) => {
     // 現在の request/reply を渡して実行
   )(request, reply);
 });
+
+// アカウントのログインと JWT 発行のための /api/auth ルートを定義
+app.post(
+  '/api/auth',
+  // ローカル戦略を使ってリクエストからユーザ名とパスワードを認証
+  { preValidation: fastifyPassport.authenticate('local', { session: false }) },
+  async (request, reply) => {
+    const { user: account } = request;
+    // アカウントの signJWT メソッドを使って JWT を生成
+    const token = account.signJWT();
+    // トークンを JSON レスポンスとして送信
+    return reply.send({ token });
+  },
+);
+
+// JWT で保護されたアクセスをテスト
+// /api/test ルートを定義
+app.get(
+  '/api/test',
+  // JWT 戦略を使ってリクエストヘッダー内で送信されたトークンをバリデーション
+  { preValidation: fastifyPassport.authenticate('jwt', { session: false }) },
+  async (request, reply) => {
+    // 認証がo成功したら確認メッセージを送信
+    return reply.send({ status: 'Authenticated.' });
+  },
+);
 
 try {
   await app.listen({ port: PORT, host: '0.0.0.0' });

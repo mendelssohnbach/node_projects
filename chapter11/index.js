@@ -10,6 +10,9 @@ const PORT = 3000;
 // 処理するための formbody プラグインを登録
 await app.register(formbody);
 
+// キューを初期化
+const coffeeQueue = [];
+
 // 受信したドリンク注文を処理する /slow-order POSTルートを追加
 app.post('/slow-order', async (request, reply) => {
   // リクエストボディから drinkOrder を分割代入
@@ -20,6 +23,30 @@ app.post('/slow-order', async (request, reply) => {
   console.log('ORDER PLACED');
   // 注文の確認を含んだレスポンスを送信
   reply.send(`Drink order added to queue: ${drinkOrder}`);
+});
+
+// /order POST ルートを定義
+app.post('/order', async (request, reply) => {
+  const { drinkOrder } = request.body;
+  // キューオブジェクトの coffeeQueue に drinkOrder を追加
+  coffeeQueue.push(drinkOrder);
+  // キューに含まれているアイテムの数を出力
+  console.log(coffeeQueue.length);
+  // 注文が追加されたというメッセージを応答
+  reply.send('Drink order added to queue');
+});
+
+// /process-order get ルートを定義
+app.get('/process-order', async (request, reply) => {
+  // キューからアイテムを取り出し、 nextOrder に代入
+  const nextOrder = coffeeQueue.shift();
+  if (nextOrder) {
+    // キューの中にアイテムがあった場合、 その値を返す
+    reply.send({ order: nextOrder });
+  } else {
+    // キューにアイテムがなかった場合、メッセージを返す
+    reply.send('No drink orders in queue');
+  }
 });
 
 // トップレベル await

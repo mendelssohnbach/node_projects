@@ -15,7 +15,7 @@ app.post('/slow-order', async (request, reply) => {
   // リクエストボディから drinkOrder を分割代入
   const { drinkOrder } = request.body;
   // 長いループ処理を使ってブロッキング操作をシミュレート
-  for (let i = 0; i < 10000000000; i++) { // TODO }
+  for (let i = 0; i < 10_000_000_000; i++) {}
   // 注文を受け取ったことを示すメッセージを出力
   console.log('ORDER PLACED');
   // 注文の確認を含んだレスポンスを送信

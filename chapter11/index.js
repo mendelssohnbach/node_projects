@@ -25,9 +25,12 @@ const publisher = createClient({ url: redisUrl });
 await publisher.connect();
 
 // drink-order チャネルをサブスクライブし、メッセージをリッスン
-await subscriber.subscribe('drink-order', (drinkOrder) => {
+await subscriber.subscribe('drink-order', (message) => {
+  // await subscriber.subscribe('drink-order', (drinkOrder) => {
   // 新しいドリンク注文を受信した時にメッセージのペイロードを出力
-  console.log(`Received a new ${drinkOrder} order.`);
+  // console.log(`Received a new ${drinkOrder} order.`);
+  const parsed = JSON.parse(message);
+  console.log(`Recived ${parsed.drink} for ${parsed.customer}`);
 });
 
 // キューを初期化
@@ -49,12 +52,15 @@ app.post('/slow-order', async (request, reply) => {
 app.post('/order', async (request, reply) => {
   const { drinkOrder } = request.body;
   // チャネル drink-order に対して注文内容をパブリッシュする
-  await publisher.publish('drink-order', drinkOrder);
-  // await publisher.publish("drink-order", JSON.stringify({
-  //   drink: "latte",
-  //   cost: 450,
-  //   customer: "Alice"
-  // }));
+  // await publisher.publish('drink-order', drinkOrder);
+  await publisher.publish(
+    'drink-order',
+    JSON.stringify({
+      drink: 'latte',
+      cost: 450,
+      customer: 'Alice',
+    }),
+  );
   reply.send(`Drink order published: ${drinkOrder}`);
 });
 

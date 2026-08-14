@@ -36,7 +36,7 @@ app.post('/order', async (request, reply) => {
   reply.send('Drink order added to queue');
 });
 
-// /process-order get ルートを定義
+// /process-order GET ルートを定義
 app.get('/process-order', async (request, reply) => {
   // キューからアイテムを取り出し、 nextOrder に代入
   const nextOrder = coffeeQueue.shift();
@@ -47,6 +47,12 @@ app.get('/process-order', async (request, reply) => {
     // キューにアイテムがなかった場合、メッセージを返す
     reply.send('No drink orders in queue');
   }
+});
+
+// /order-count GET ルートを定義
+app.get('/order-count', async (request, reply) => {
+  // キューの長さをメッセージとして返す
+  reply.send(`${coffeeQueue.length} drink orders in queue`);
 });
 
 // トップレベル await

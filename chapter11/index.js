@@ -48,12 +48,14 @@ app.post('/slow-order', async (request, reply) => {
 // /order POST ルートを定義
 app.post('/order', async (request, reply) => {
   const { drinkOrder } = request.body;
-  // キューオブジェクトの coffeeQueue に drinkOrder を追加
-  coffeeQueue.push(drinkOrder);
-  // キューに含まれているアイテムの数を出力
-  console.log(coffeeQueue.length);
-  // 注文が追加されたというメッセージを応答
-  reply.send('Drink order added to queue');
+  // チャネル drink-order に対して注文内容をパブリッシュする
+  await publisher.publish('drink-order', drinkOrder);
+  // await publisher.publish("drink-order", JSON.stringify({
+  //   drink: "latte",
+  //   cost: 450,
+  //   customer: "Jon Wexler"
+  // }));
+  reply.send(`Drink order published: ${drinkOrder}`);
 });
 
 // /process-order GET ルートを定義

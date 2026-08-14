@@ -53,7 +53,7 @@ app.post('/order', async (request, reply) => {
   // await publisher.publish("drink-order", JSON.stringify({
   //   drink: "latte",
   //   cost: 450,
-  //   customer: "Jon Wexler"
+  //   customer: "Alice"
   // }));
   reply.send(`Drink order published: ${drinkOrder}`);
 });

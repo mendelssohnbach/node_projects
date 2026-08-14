@@ -1,14 +1,34 @@
 import formbody from '@fastify/formbody';
 import Fastify from 'fastify';
+import { createClient } from 'redis';
 
 // Fastify サーバーのインスタンスを作成
 const app = Fastify();
 // リクエスト受信用のポート番号を定義
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // URL エンコードされたフォーム送信を
 // 処理するための formbody プラグインを登録
 await app.register(formbody);
+
+// Redis サーバーの接続先 URL を宣言
+const redisUrl = process.env.REDIS_URL || 'redis://localhost:6379';
+
+// Redis クライアントをサブスクライバーとして作成
+const subscriber = createClient({ url: redisUrl });
+// Redis サブスクライバーサーバーに接続
+await subscriber.connect();
+
+// Redis クライアントをパブリッシャーとして作成
+const publisher = createClient({ url: redisUrl });
+// Redis パブリッシャーサーバーに接続
+await publisher.connect();
+
+// drink-order チャネルをサブスクライブし、メッセージをリッスン
+await subscriber.subscribe('drink-order', (drinkOrder) => {
+  // 新しいドリンク注文を受信した時にメッセージのペイロードを出力
+  console.log(`Received a new ${drinkOrder} order.`);
+});
 
 // キューを初期化
 const coffeeQueue = [];

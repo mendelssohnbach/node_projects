@@ -1,4 +1,5 @@
 import formbody from '@fastify/formbody';
+import amqp from 'amqplib';
 import Fastify from 'fastify';
 
 // Fastify アプリのインスタンスを作成
@@ -10,3 +11,21 @@ await app.register(formbody);
 const PORT = process.env.PORT || 3000;
 // RabbitMQ 用の channel と connection 変数を宣言
 let channel, connection;
+
+// RabbitMQ への接続と選択したキューへの接続をセットアップする関数
+// 選択したキュー: drink-order
+async function connect() {
+  try {
+    const rabbitHost = process.env.RABBITMQ_HOST || 'localhost';
+    // RabbitMQ サーバーに接続詞し、接続を connection に割当
+    connection = await amqp.connect(`amqp://${rabbitHost}:5675`);
+    // 新しい RabbitMQ チャネルを作成し、 channel に割当
+    channel = await connection.createChannel();
+    // drink-order キューの存在知を確認
+    // 存在しない場合は、作成
+    await channel.assertQueue('drink-order');
+  } catch (err) {
+    // 接続中またはチェネル作成中に発生したエラーを出力
+    console.error(err);
+  }
+}

@@ -29,3 +29,14 @@ async function connect() {
     console.error(err);
   }
 }
+
+await connect();
+
+// RabbitMQ のキューにデータを送信する
+async function sendOrderData(data) {
+  // データをシリアル化し、永続化オプションを有効にする
+  // drink-order キューに送信数r
+  await channel.sendToQueue('drink-order', Buffer.from(JSON.stringify(data)), {
+    persistent: true, // 永続化有効
+  });
+}

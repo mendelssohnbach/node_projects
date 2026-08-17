@@ -28,3 +28,5 @@ async function connect() {
     console.error(err);
   }
 }
+
+await connect();

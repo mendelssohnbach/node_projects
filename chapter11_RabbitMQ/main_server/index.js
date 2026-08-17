@@ -18,7 +18,7 @@ async function connect() {
   try {
     const rabbitHost = process.env.RABBITMQ_HOST || 'localhost';
     // RabbitMQ サーバーに接続詞し、接続を connection に割当
-    connection = await amqp.connect(`amqp://${rabbitHost}:5675`);
+    connection = await amqp.connect(`amqp://${rabbitHost}:5672`);
     // 新しい RabbitMQ チャネルを作成し、 channel に割当
     channel = await connection.createChannel();
     // drink-order キューの存在知を確認

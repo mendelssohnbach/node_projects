@@ -12,7 +12,7 @@ const PORT = process.env.PORT || 3001;
 let channel, connection;
 
 // RabbitMQ への接続と選択したキューへの接続をセットアップする関数
-// 選択したキュー: drink-order
+// 選択したキュー: drink-order/analytics
 async function connect() {
   try {
     const rabbitHost = process.env.RABBITMQ_HOST || 'localhost';

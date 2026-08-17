@@ -1,0 +1,17 @@
+services:
+  rabbitmq:
+    # 管理画面（Management Plugin）が含まれる公式イメージを使用
+    image: rabbitmq:4.0-management
+    container_name: rabbitmq-container
+    ports:
+      - '5672:5672' # RabbitMQのメッセージ通信用ポート
+      - '15672:15672' # Web管理画面用のポート
+    environment:
+      - RABBITMQ_DEFAULT_USER=guest
+      - RABBITMQ_DEFAULT_PASS=guest
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    restart: always
+
+volumes:
+  rabbitmq_data:

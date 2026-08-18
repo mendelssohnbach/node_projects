@@ -52,7 +52,7 @@ app.post('/order', async (request, reply) => {
   // メッセージパイプラインに送信
   await sendOrderData(data);
   // 処理内容を出力
-  console.log(`[Mai Server]: Drink: ${order} is being processed for ${customer}`);
+  console.log(`[Main Server]: Drink: ${order} is being processed for ${customer}`);
   // 確認メッセージをっクライアントに送信
   reply.send('Order Processing');
 });

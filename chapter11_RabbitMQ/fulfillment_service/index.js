@@ -20,9 +20,11 @@ async function connect() {
     connection = await amqp.connect(`amqp://${rabbitHost}:5672`);
     // 新しい RabbitMQ チャネルを作成し、 channel に割当
     channel = await connection.createChannel();
+    // drink-order: 読み取りキュー
     // drink-order キューの存在知を確認
     // 存在しない場合は、作成
     await channel.assertQueue('drink-order');
+    // analytics: 書き込みキュー
     // fulfillment server では2つのチャネルを作成
     await channel.assertQueue('analytics');
   } catch (err) {
@@ -41,3 +43,18 @@ async function sendOrderData(data) {
     persistent: true, // 永続化有効
   });
 }
+
+// drink-order キューで送られてくるメッセージを
+// リッスンするコンシューマーを設定
+channel.consume('drink-order', async (data) => {
+  // メッセージからバイナリコンテンツを抽出
+  const { content } = data;
+  // バイナリデータ content を order/customer に分割代入
+  const { order, customer } = JSON.parse(content.toString());
+  // 受信した注文を処理中であることを出力
+  console.log(`[Fulfillment Server]: ${order} being fulfilled for ${customer}`);
+  // キューからメッセージを削除
+  channel.ack(data);
+  // メッセージを次に処理するキューに転送
+  await sendOrderData({ order, customer });
+});

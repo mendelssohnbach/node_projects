@@ -11,6 +11,10 @@ const PORT = process.env.PORT || 3001;
 // RabbitMQ 用の channel と connection 変数を宣言
 let channel, connection;
 
+// トップレベル await を使って Fastify サーバーを起動
+await app.listen({ port: PORT, host: '0.0.0.0' });
+console.log('[Fulfillment Server]: Server running at http://localhost' + PORT);
+
 // RabbitMQ への接続と選択したキューへの接続をセットアップする関数
 // 選択したキュー: drink-order/analytics
 async function connect() {

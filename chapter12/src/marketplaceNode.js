@@ -8,7 +8,7 @@ class MarketplaceNode {
     this.blockchain = blockchain; // 共有ブロックチェーンのデータ
     this.balance = 50_000; // 初期資金残高
     this.songs = {}; // 楽曲コンテンツ
-    // ノードをぴあにブロードキャストする
+    // ノードをピアにブロードキャストする
     this.broadcastSelf();
   }
 }

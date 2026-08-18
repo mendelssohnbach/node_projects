@@ -1,4 +1,5 @@
 import formbody from '@fastify/formbody';
+import amqp from 'amqplib';
 import Fastify from 'fastify';
 
 // Fastify アプリのインスタンスを作成

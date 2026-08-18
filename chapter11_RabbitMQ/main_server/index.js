@@ -24,6 +24,7 @@ async function connect() {
     // drink-order キューの存在知を確認
     // 存在しない場合は、作成
     await channel.assertQueue('drink-order');
+    console.log('[Main Server]: Main app connected toRabbitMQ');
   } catch (err) {
     // 接続中またはチェネル作成中に発生したエラーを出力
     console.error(err);

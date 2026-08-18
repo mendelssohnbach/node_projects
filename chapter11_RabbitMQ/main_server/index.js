@@ -61,4 +61,4 @@ app.post('/order', async (request, reply) => {
 // トップレベル await を使って Fastify サーバーを起動
 // すべてのルートを登録した後に呼び出すこと
 await app.listen({ port: PORT, host: '0.0.0.0' });
-console.log('[Mai Server]: Server running at http://localhost:' + PORT);
+console.log('[Main Server]: Server running at http://localhost:' + PORT);

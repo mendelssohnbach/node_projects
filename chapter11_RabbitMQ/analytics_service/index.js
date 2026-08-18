@@ -54,3 +54,42 @@ channel.consume('analytics', (data) => {
   // メッセージを受信したことを RabbitMQ に確認応答
   channel.ack(data);
 });
+
+// ドリンク注文分析を処理する関数
+function processDrinkAnalytics() {
+  // タイミング定数: リセット用
+  const FIVE_MINUTES_IN_MILLISECONDS = 5 * 60 * 1000;
+  // タイミング定数: 出力用
+  const TEN_SECONDS_IN_MILLISECONDS = 10000;
+
+  // ドリンクの割合を出力するようにスケジュールする: 10秒毎
+  setInterval(() => {
+    // 追跡しているドリンク名のリストを取得
+    const drinkNames = Object.keys(drinkMap);
+    // ドリンクの総数を計算
+    const totalDrinkCount = drinkNames.reduce((total, drinkName) => {
+      return total + drinkMap[drinkName];
+    }, 0); // 0: 合計カウンターの初期値
+
+    // ドリンク数をパーセンテージにマッピング
+    const drinkPercentages = drinkNames.map((drinkName) => {
+      const percentage = Math.floor((drinkMap[drinkName] / totalDrinkCount) * 100) || 0;
+      // ドリンク毎のパーセンテージの文字列をフォーマット
+      return ` ${drinkName}: ${percentage}%`;
+    });
+
+    // ドリンクのパーセンテージの内訳を出力
+    console.log(`Drink orders: ${drinkPercentages}`);
+
+    // ドリンク数をリセット: 5分毎
+    setTimeout(() => {
+      drinkNames.forEach((drinkName) => {
+        // すべてのドリンクの数を0にリセット
+        drinkMap[drinkName] = 0;
+      });
+    }, FIVE_MINUTES_IN_MILLISECONDS);
+  }, TEN_SECONDS_IN_MILLISECONDS);
+}
+
+// サービスが実行された時に分析の出力を開始
+processDrinkAnalytics();

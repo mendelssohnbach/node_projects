@@ -1,5 +1,4 @@
 import axios from 'axios';
-
 // マーケットプレースネットワーク内の
 // 1つのノードを表すクラスを定義
 class MarketplaceNode {

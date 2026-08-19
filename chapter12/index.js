@@ -17,6 +17,28 @@ fastify.get('/', async (request, reply) => {
   reply.send({ message: 'Marketplace running' });
 });
 
+// Fastify を使って /register-node という POST ルートを定義
+fastify.post('/register-node', async (request, reply) => {
+  // リクエストボディから newNodeUrl プロパティを url として抽出
+  const { url: newNodeUrl } = request.body;
+  // 現在の marketplaceNode にノードを登録
+  await marketplaceNode.registerNode(newNodeUrl);
+  // 登録の確認メッセージを返す
+  reply.send({ message: 'Node Registered' });
+});
+
+// Fastify を使って /sync-peers という POST ルートを定義
+fastify.post('/sync-peers', async (request, reply) => {
+  // リクエストボディからビア URL のリストを抽出
+  const { peers } = request.body;
+  // ローカルのピアリストを置き換える
+  marketplaceNode.peers = peers;
+  // デバッグのためにピアの動機内容を出力
+  console.log(`[sync-peers post root]: ${marketplaceNode.url} synced ${marketplaceNode.peers}`);
+  // JSON メッセージを使って動機を確認
+  reply.send({ message: 'Synced Peers' });
+});
+
 // サーバーを起動
 await fastify.listen({ port: PORT, host: '0.0.0.0' });
 // 変数 PORT の値が存在しない場合は、 fastify が割り当てる

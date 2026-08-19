@@ -39,6 +39,29 @@ class MarketplaceNode {
       }),
     );
   }
+
+  // broadcastSelf 関数の定義
+  // 他のピアノーどの register-node エンドポイントを呼び出し、
+  // データとして自身のマーケットプレースノード URI 情報を受け取り、
+  // ノードの peers リストに追加する
+  async broadcastSelf() {
+    // register-node パスとデータとしてのノードの URL を使って
+    // MarketplaceNode オブジェクトのbroadcast 関数を呼び出す
+    await this.broadcast('register-node', { url: this.url });
+  }
+
+  // registerNode 関数の定義
+  // 新しいマーケットプレースノード URI 情報を受け取り、
+  // ノードの peers リストに追加し、
+  // sync-peers エンドポイントに対して broadcast 関数を呼び出し
+  // データとして自身のすべてのピアを渡す
+  async registerNode(newNodeUrl) {
+    // ノードの peers リストに newNodeUrl 値を追加
+    this.peers.push(newNodeUrl);
+    // sync-peers パスとデータとしてのノードの URL を使って
+    // MarketplaceNode オブジェクトのbroadcast 関数を呼び出す
+    await this.broadcast('sync-peers', { peers: this.peers });
+  }
 }
 
 export default MarketplaceNode;

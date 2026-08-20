@@ -1,4 +1,5 @@
 import axios from 'axios';
+import Transaction from './transaction.js';
 // マーケットプレースネットワーク内の
 // 1つのノードを表すクラスを定義
 class MarketplaceNode {
@@ -72,6 +73,51 @@ class MarketplaceNode {
       chain: this.blockchain.chain,
       songs: this.songs,
     });
+  }
+
+  // 新しいトランザクション処理する非同期メソッドを定義
+  async processTransaction(transactionHash) {
+    // 与えられたトランザクションデータから
+    // 新しい Transaction オブジェクトをインスタンス化
+    const transaction = new Transaction(transactionHash);
+    // ID のフォールバックを行う
+    // 引数 transactionHash にID が含まれていれば、これを優先し
+    // そうでなければ新しく生成されたトランザクションの ID を使う
+    const id = transactionHash.id || transaction.id;
+    // トランザクションタイプが BUY の場合に処理を続行
+    if (transaction.transactionType === 'BUY') {
+      // 購入を完了するために残高が十分化をチェック
+      if (this.balance < transaction.price) return 'Insufficient balance';
+      // 購入者の残高から支払額を差し引く
+      this.balance -= transaction.price;
+      try {
+        // 取引金額を添えて販売者ノードに支払いリクエストを POST 送信
+        await axios.post(`${transaction.recipient}/payment`, {
+          price: transaction.price,
+        });
+      } catch (err) {
+        if (err instanceof Error) {
+          console.log(err.message);
+        } else {
+          console.error('Unknown error', err);
+        }
+      }
+      // 価格を差し引いた後で胡軫された残高を出力
+      console.log({ bal: this.balance });
+    }
+    // トランザクションの ID を使って
+    // ローカルストレージの songs にトランザクションを保存
+    this.songs[id] = transaction;
+    // トランザクションをブロックチェーンの保留トランザクションのリストに追加
+    this.blockchain.pendingTransactions.push(transaction);
+    // 保留トランザクションが5つ以上なら新しいブロックをマイニングする
+    if (this.blockchain.pendingTransactions.length > 4) {
+      console.log(await this.mine());
+    }
+    // 更新されたブロックチェーンをピアノードにブロードキャスト
+    await this.broadcastBlockchain();
+    // トランザクションの結果を示すメッセージを返す
+    return 'Processed transaction';
   }
 }
 

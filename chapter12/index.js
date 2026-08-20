@@ -1,4 +1,5 @@
 import Fastify from 'fastify';
+import Blockchain from './src/blockchain.js';
 import MarketplaceNode from './src/marketplaceNode.js';
 
 // Fastify インスタンスを作成
@@ -58,9 +59,11 @@ const initializeNode = () => {
     process.env.INITIAL_PEERS !== undefined
       ? process.env.INITIAL_PEERS.split(',').filter(Boolean)
       : ['http://localhost:3000'];
+  // Blockchain インスタンスを作成
+  const blockchain = new Blockchain();
   // 定義された URL と initialPeers リストを使って、
   // MarketplaceNode の新しいインスタンスを作成する
-  marketplaceNode = new MarketplaceNode(URL, initialPeers);
+  marketplaceNode = new MarketplaceNode(URL, initialPeers, blockchain);
 };
 
 initializeNode();

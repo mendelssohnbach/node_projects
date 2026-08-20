@@ -58,6 +58,22 @@ fastify.post('/sync-blockchain', async (request, reply) => {
   reply.send({ message: 'Blockchain synced', blockCount: chain.length });
 });
 
+// /payment POST ルートの定義
+fastify.post('/payment', async (request, reply) => {
+  // リクエストボディから price を分割代入
+  const { price } = request.body;
+  // 受け取った金額だけノードの残高を増やす
+  marketplaceNode.balance += price;
+  // PAYMENT トランザクションとしてブロックチェーンに記録
+  await marketplaceNode.processTransaction({
+    price,
+    sender: marketplaceNode.url,
+    transactionType: 'PAYMENT',
+  });
+  // 更新された残高を示すレスポンスを送信
+  reply.send({ message: `New balance ${marketplaceNode.balance}` });
+});
+
 // サーバーを起動
 await fastify.listen({ port: PORT, host: '0.0.0.0' });
 // 変数 PORT の値が存在しない場合は、 fastify が割り当てる

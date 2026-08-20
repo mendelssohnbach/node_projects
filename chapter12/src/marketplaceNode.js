@@ -60,6 +60,8 @@ class MarketplaceNode {
     // sync-peers パスとデータとしてのノードの URL を使って
     // MarketplaceNode オブジェクトのbroadcast 関数を呼び出す
     await this.broadcast('sync-peers', { peers: this.peers });
+    // チェーンの同期テスト目的
+    await this.broadcastBlockchain();
   }
 
   // broadcastBlockchain メソッドを定義

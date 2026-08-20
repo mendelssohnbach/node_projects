@@ -32,6 +32,8 @@ fastify.post('/register-node', async (request, reply) => {
 fastify.post('/sync-blockchain', async (request, reply) => {
   // リクエストボディから chain/song を分割代入
   const { chain, songs } = request.body;
+  // 動悸されるチェーンを出力
+  console.log(`Syncing blocks ${JSON.stringify(chain)}`);
   // 受け取った chain と既存の保留トラ座クションを渡して
   // マーケットプレースのブロックチェーンを更新
   marketplaceNode.blockchain = new Blockchain(

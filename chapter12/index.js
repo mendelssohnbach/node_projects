@@ -28,6 +28,22 @@ fastify.post('/register-node', async (request, reply) => {
   reply.send({ message: 'Node Registered' });
 });
 
+// /sync-blockchain POST ルートを定義
+fastify.post('/sync-blockchain', async (request, reply) => {
+  // リクエストボディから chain/song を分割代入
+  const { chain, songs } = request.body;
+  // 受け取った chain と既存の保留トラ座クションを渡して
+  // マーケットプレースのブロックチェーンを更新
+  marketplaceNode.blockchain = new Blockchain(
+    chain,
+    marketplaceNode.blockchain.pendingTransactions,
+  );
+  // 受け取った楽曲リストをローカルノードの楽曲リストにマージ
+  marketplaceNode.songs = { ...marketplaceNode.songs, ...songs };
+  // ブロックチェーンが動悸されたことを JSON 形式で送信
+  reply.send({ message: 'Blockchain synced', blockCount: chain.length });
+});
+
 // Fastify を使って /sync-peers という POST ルートを定義
 fastify.post('/sync-peers', async (request, reply) => {
   // リクエストボディからビア URL のリストを抽出

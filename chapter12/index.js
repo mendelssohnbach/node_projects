@@ -28,6 +28,18 @@ fastify.post('/register-node', async (request, reply) => {
   reply.send({ message: 'Node Registered' });
 });
 
+// Fastify を使って /sync-peers という POST ルートを定義
+fastify.post('/sync-peers', async (request, reply) => {
+  // リクエストボディからビア URL のリストを抽出
+  const { peers } = request.body;
+  // ローカルのピアリストを置き換える
+  marketplaceNode.peers = peers;
+  // デバッグのためにピアの動機内容を出力
+  console.log(`[sync-peers post root]: ${marketplaceNode.url} synced ${marketplaceNode.peers}`);
+  // JSON メッセージを使って動機を確認
+  reply.send({ message: 'Synced Peers' });
+});
+
 // /sync-blockchain POST ルートを定義
 fastify.post('/sync-blockchain', async (request, reply) => {
   // リクエストボディから chain/song を分割代入
@@ -44,18 +56,6 @@ fastify.post('/sync-blockchain', async (request, reply) => {
   marketplaceNode.songs = { ...marketplaceNode.songs, ...songs };
   // ブロックチェーンが動悸されたことを JSON 形式で送信
   reply.send({ message: 'Blockchain synced', blockCount: chain.length });
-});
-
-// Fastify を使って /sync-peers という POST ルートを定義
-fastify.post('/sync-peers', async (request, reply) => {
-  // リクエストボディからビア URL のリストを抽出
-  const { peers } = request.body;
-  // ローカルのピアリストを置き換える
-  marketplaceNode.peers = peers;
-  // デバッグのためにピアの動機内容を出力
-  console.log(`[sync-peers post root]: ${marketplaceNode.url} synced ${marketplaceNode.peers}`);
-  // JSON メッセージを使って動機を確認
-  reply.send({ message: 'Synced Peers' });
 });
 
 // サーバーを起動

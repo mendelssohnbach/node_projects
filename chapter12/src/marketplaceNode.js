@@ -61,6 +61,16 @@ class MarketplaceNode {
     // MarketplaceNode オブジェクトのbroadcast 関数を呼び出す
     await this.broadcast('sync-peers', { peers: this.peers });
   }
+
+  // broadcastBlockchain メソッドを定義
+  async broadcastBlockchain() {
+    // async-blockchain ルートパスとデータとして chain/songs を使って
+    // broadcast メソッドを呼ぶ
+    await this.broadcast('sync-blockchain', {
+      chain: this.blockchain.chain,
+      songs: this.songs,
+    });
+  }
 }
 
 export default MarketplaceNode;

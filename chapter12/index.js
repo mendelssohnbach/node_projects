@@ -74,6 +74,48 @@ fastify.post('/payment', async (request, reply) => {
   reply.send({ message: `New balance ${marketplaceNode.balance}` });
 });
 
+// /sell POST ルートを定義
+fastify.post('/sell', async (request, reply) => {
+  // リクエストボディから price/songTitle を分割代入
+  const { price, songTitle } = request.body;
+  // トランザクション処理を SELL として処理
+  await marketplaceNode.processTransaction({
+    price, // 報酬額
+    songTitle, // 楽曲のタイトル
+    sender: marketplaceNode.url, // 報酬の支払い元
+    transactionType: 'SELL', // 取引の種類
+  });
+  // リスト追加の確認メッセージを応答する
+  reply.send({ message: 'Song being listed' });
+});
+
+// /buy POST ルートの定義: 楽曲の購入ルート
+fastify.post('/buy', async (request, reply) => {
+  // リクエストボディ亜から楽曲id を分割代入
+  const { id } = request.body;
+  // ローカルレジストリから楽曲を抽出
+  const transaction = marketplaceNode.songs[id];
+  // 楽曲が存在しない場合
+  if (!transaction) {
+    // エラーを応答
+    return reply.send({ message: 'No song exists by that id' });
+  }
+
+  // 楽曲とノードの詳細情報を使って BUY トラザクションを処理
+  const result = await marketplaceNode.processTransaction({
+    id: transaction.id,
+    price: transaction.price,
+    songTitle: transaction.songTitle,
+    expiration: transaction.expiration,
+    recipient: transaction.sender,
+    sender: marketplaceNode.url,
+    transactionType: 'BUY',
+  });
+
+  // トラザクション処理の結果を返す
+  reply.send({ message: result });
+});
+
 // サーバーを起動
 await fastify.listen({ port: PORT, host: '0.0.0.0' });
 // 変数 PORT の値が存在しない場合は、 fastify が割り当てる

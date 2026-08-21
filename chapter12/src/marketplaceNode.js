@@ -75,6 +75,18 @@ class MarketplaceNode {
     });
   }
 
+  // 販売中の楽曲/id/タイトル/価格リストを取得するメソッド
+  availableSongs() {
+    // 保存された楽曲オブジェクトから値: 曲名だけを抽出
+    return (
+      Object.values(this.songs)
+        // 最新のトラザクションタイプが SELL である楽曲の配列を返す
+        .filter((transaction) => transaction.transactionType === 'SELL')
+        // 絞り込んだデータから ID/songTitle/PRICE を配列に変換
+        .map(({ id, songTitle, price }) => [id, songTitle, price])
+    );
+  }
+
   // ノードに補修を与えるメソッドを定義
   async mine() {
     // マイニング報酬額を保存

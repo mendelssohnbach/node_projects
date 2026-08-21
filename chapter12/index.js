@@ -116,6 +116,12 @@ fastify.post('/buy', async (request, reply) => {
   reply.send({ message: result });
 });
 
+// 販売中の全楽曲を返す /songs GET ルートを定義
+fastify.get('/songs', async (request, reply) => {
+  // marketplaceNode に記録されている入手可能な楽曲リストを JSON 形式で返す
+  reply.send({ songs: marketplaceNode.availableSongs() });
+});
+
 // サーバーを起動
 await fastify.listen({ port: PORT, host: '0.0.0.0' });
 // 変数 PORT の値が存在しない場合は、 fastify が割り当てる

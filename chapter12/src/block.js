@@ -8,7 +8,7 @@ class Block {
     this.timestamp = Date.now(); // 現在時刻を割当
     this.transactions = transactions; // 引数の transactions 配列を割当
     this.previousHash = previousHash; // 直前のブロックのハッシュ値である previousHash を割当
-    this.nonce = 0; // 0で初回化。マイニング時に有効なバッシュを見つけるために使われう
+    this.nonce = 0; // 0で初回化。マイニング時に有効なバッシュを見つけるために使われる
     this.hash = this.calculateHash(); // 新しく計算されたハッシュ値を割当
     this.nextHash = null; // 開始値の null を割当
   }

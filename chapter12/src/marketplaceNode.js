@@ -75,6 +75,29 @@ class MarketplaceNode {
     });
   }
 
+  // ノードに補修を与えるメソッドを定義
+  async mine() {
+    // マイニング報酬額を保存
+    const price = this.blockchain.miningReward;
+    // マイニング報酬トランザクションを作成
+    const reward = new Transaction({
+      sender: this.peers[0], // 報酬の支払い元
+      recipient: this.url, // 報酬の受け取りて
+      price, // 報酬額
+      transactionType: 'MINE', // 取引の種類
+    });
+
+    // マイニングの報酬とて発生したトランザクション処理を
+    // 保留中取引リストに追加
+    this.blockchain.pendingTransactions.push(reward);
+    // マイニングプロセスをトリガー
+    await this.blockchain.mineBlock();
+    // マイナーの残高に報酬を追加
+    this.balance += price;
+    // 完了メッセージを返す
+    return 'Mining complete';
+  }
+
   // 新しいトランザクション処理する非同期メソッドを定義
   async processTransaction(transactionHash) {
     // 与えられたトランザクションデータから
